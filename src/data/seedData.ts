@@ -342,7 +342,7 @@ export function createSeedAnnouncements(): Announcement[] {
         '100 and 200 level ICT students should settle the semester workshop consumables levy at the departmental desk prior to mid-semester practicals.',
       category: 'Dues',
       department: 'ICT',
-      level: '200',
+      level: 'All Levels',
       publisherName: 'ICT Dept. Officer',
       publisherRole: 'Dept. of ICT',
       postedAt: makeHoursAgoIso(44),
@@ -373,11 +373,25 @@ export function createSeedAnnouncements(): Announcement[] {
 export function createSeedNotifications(
   announcements: Announcement[]
 ): NotificationItem[] {
-  const courseForm = announcements.find((a) => a.id === 'ann-course-form');
-  const levy = announcements.find((a) => a.id === 'ann-faculty-levy');
-  const deptReg = announcements.find((a) => a.id === 'ann-dept-reg');
-  const cscAssign = announcements.find((a) => a.id === 'ann-csc201-assign');
-  const orientation = announcements.find((a) => a.id === 'ann-cs-orientation');
+  const byId = (id: string) => announcements.find((a) => a.id === id);
+
+  const courseForm = byId('ann-course-form');
+  const levy = byId('ann-faculty-levy');
+  const deptReg = byId('ann-dept-reg');
+  const cscAssign = byId('ann-csc201-assign');
+  const orientation = byId('ann-cs-orientation');
+  const seFeatured = byId('ann-se-featured');
+  const seDues = byId('ann-se-dues');
+  const seClinic = byId('ann-se-clinic');
+  const cybFeatured = byId('ann-cyb-featured');
+  const cybReg = byId('ann-cyb-reg');
+  const cybCtf = byId('ann-cyb-ctf');
+  const dtsFeatured = byId('ann-dts-featured');
+  const dtsSeminar = byId('ann-dts-seminar');
+  const isFeatured = byId('ann-is-featured');
+  const isWorkshop = byId('ann-is-workshop');
+  const ictFeatured = byId('ann-ict-featured');
+  const ictDues = byId('ann-ict-dues');
 
   const items: NotificationItem[] = [];
 
@@ -438,6 +452,155 @@ export function createSeedNotifications(
       title: 'Departmental event scheduled',
       message: orientation.title,
       timestamp: makeHoursAgoIso(28),
+      read: true,
+    });
+  }
+
+  if (seFeatured) {
+    items.push({
+      id: 'notif-se-1',
+      announcementId: seFeatured.id,
+      kind: 'reminder',
+      title: 'Submission reminder: SEN 204 UML & Git repository freeze',
+      message:
+        'Push final UML diagrams and README documentation to the SE GitLab server.',
+      timestamp: makeHoursAgoIso(3),
+      read: false,
+    });
+  }
+
+  if (seDues) {
+    items.push({
+      id: 'notif-se-2',
+      announcementId: seDues.id,
+      kind: 'announcement',
+      title: 'SE Dept. Treasurer posted a Dues update',
+      message: seDues.title,
+      timestamp: makeHoursAgoIso(18),
+      read: false,
+    });
+  }
+
+  if (seClinic) {
+    items.push({
+      id: 'notif-se-3',
+      announcementId: seClinic.id,
+      kind: 'announcement',
+      title: 'Software Engineering workshop scheduled',
+      message: seClinic.title,
+      timestamp: makeHoursAgoIso(34),
+      read: true,
+    });
+  }
+
+  if (cybFeatured) {
+    items.push({
+      id: 'notif-cyb-1',
+      announcementId: cybFeatured.id,
+      kind: 'reminder',
+      title: 'Deadline alert: CYB 301 network hardening lab report',
+      message:
+        'Upload your firewall configuration audit and packet analysis on the Security Sandbox Portal.',
+      timestamp: makeHoursAgoIso(4),
+      read: false,
+    });
+  }
+
+  if (cybReg) {
+    items.push({
+      id: 'notif-cyb-2',
+      announcementId: cybReg.id,
+      kind: 'announcement',
+      title: 'Lab Technologist posted a Registration update',
+      message: cybReg.title,
+      timestamp: makeHoursAgoIso(20),
+      read: false,
+    });
+  }
+
+  if (cybCtf) {
+    items.push({
+      id: 'notif-cyb-3',
+      announcementId: cybCtf.id,
+      kind: 'announcement',
+      title: 'Cyber Security briefing announced',
+      message: cybCtf.title,
+      timestamp: makeHoursAgoIso(38),
+      read: true,
+    });
+  }
+
+  if (dtsFeatured) {
+    items.push({
+      id: 'notif-dts-1',
+      announcementId: dtsFeatured.id,
+      kind: 'reminder',
+      title: 'Submission reminder: DTS 202 EDA notebook due',
+      message:
+        'Submit your cleaned Jupyter Notebook and summary PDF on the Computing LMS.',
+      timestamp: makeHoursAgoIso(4),
+      read: false,
+    });
+  }
+
+  if (dtsSeminar) {
+    items.push({
+      id: 'notif-dts-2',
+      announcementId: dtsSeminar.id,
+      kind: 'announcement',
+      title: 'Head of Department posted an Events notice',
+      message: dtsSeminar.title,
+      timestamp: makeHoursAgoIso(24),
+      read: true,
+    });
+  }
+
+  if (isFeatured) {
+    items.push({
+      id: 'notif-is-1',
+      announcementId: isFeatured.id,
+      kind: 'reminder',
+      title: 'Registration reminder: IFS 205 case study endorsement',
+      message:
+        'Have your ERP group topic signed off by the Course Adviser before Friday.',
+      timestamp: makeHoursAgoIso(6),
+      read: false,
+    });
+  }
+
+  if (isWorkshop) {
+    items.push({
+      id: 'notif-is-2',
+      announcementId: isWorkshop.id,
+      kind: 'announcement',
+      title: 'Information Systems workshop scheduled',
+      message: isWorkshop.title,
+      timestamp: makeHoursAgoIso(28),
+      read: true,
+    });
+  }
+
+  if (ictFeatured) {
+    items.push({
+      id: 'notif-ict-1',
+      announcementId: ictFeatured.id,
+      kind: 'reminder',
+      title: 'Submission alert: ICT 203 practical logbook verification',
+      message:
+        'Bring your completed cabling and subnetting logbook to ICT Hardware Workshop 1.',
+      timestamp: makeHoursAgoIso(7),
+      read: false,
+    });
+  }
+
+  if (ictDues) {
+    items.push({
+      id: 'notif-ict-2',
+      announcementId: ictDues.id,
+      kind: 'announcement',
+      title: 'ICT Dept. Officer posted a Dues notice',
+      message: ictDues.title,
+      timestamp: makeHoursAgoIso(40),
       read: true,
     });
   }

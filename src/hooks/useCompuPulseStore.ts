@@ -231,16 +231,23 @@ export function useCompuPulseStore() {
       });
 
       const prefs = profile.preferences;
-      const shouldNotifyCategory =
-        (created.category === 'Dues' || created.category === 'Registration')
+      const categoryEnabled =
+        created.category === 'Dues' || created.category === 'Registration'
           ? prefs.duesAndRegistration
           : created.category === 'Events'
           ? prefs.facultyEvents
           : prefs.departmentUpdates;
 
+      const reminderCategoryEnabled =
+        created.category === 'Dues' || created.category === 'Registration'
+          ? prefs.duesAndRegistration
+          : created.category === 'Events'
+          ? prefs.facultyEvents
+          : true;
+
       const newNotifications: NotificationItem[] = [];
 
-      if (shouldNotifyCategory || prefs.departmentUpdates) {
+      if (categoryEnabled) {
         newNotifications.push({
           id: `notif-${Date.now()}-a`,
           announcementId: newId,
@@ -252,7 +259,12 @@ export function useCompuPulseStore() {
         });
       }
 
-      if (created.isDeadline && created.dueDate && prefs.deadlineReminders) {
+      if (
+        created.isDeadline &&
+        created.dueDate &&
+        prefs.deadlineReminders &&
+        reminderCategoryEnabled
+      ) {
         const days = calcDaysRemaining(created.dueDate);
         if (days >= 0 && days <= 7) {
           newNotifications.push({
