@@ -1,0 +1,6 @@
+{
+  "name": "CompuPulse",
+  "description": "One Faculty. One Platform. Every Important Update. Digital information and student engagement platform for the Faculty of Computing.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
